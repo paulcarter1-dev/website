@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Link-in-Bio — Customizable Template&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="description" content="A colourful, customizable link-in-bio page ready for Cloudflare Pages"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg: linear-gradient(135deg,#f8fafc 0%, #e6eef8 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--card: rgba(255,255,255,0.85);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent-1: #7c3aed; /* purple */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent-2: #06b6d4; /* teal */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent-3: #f97316; /* orange */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text: #012a4a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--muted: #475569;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--max-width: 720px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--shadow: 0 8px 30px rgba(2,6,23,0.08);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--gap: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Basic reset */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html,body{height:100%}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin:0;padding:24px;display:grid;place-items:center;min-height:100%;font-family:var(--font-sans);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrap{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width:100%;max-width:var(--max-width);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:var(--card);backdrop-filter: blur(6px);border-radius:calc(var(--radius));box-shadow:var(--shadow);padding:36px;border:1px solid rgba(255,255,255,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.head{display:flex;gap:16px;align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.avatar{width:84px;height:84px;border-radius:18px;flex:0 0 84px;overflow:hidden;border:6px solid rgba(255,255,255,0.6);box-shadow:0 6px 20px rgba(2,6,23,0.06)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.avatar img{width:100%;height:100%;object-fit:cover;display:block}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.title{display:flex;flex-direction:column}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.name{font-size:20px;font-weight:700;letter-spacing:-0.2px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bio{color:var(--muted);font-size:13px;margin-top:6px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.links{margin-top:22px;display:flex;flex-direction:column;gap:var(--gap)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.link-btn{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));border:1px solid rgba(9,30,66,0.04);text-decoration:none;color:var(--text);box-shadow:0 4px 18px rgba(2,6,23,0.04);transition:transform .15s ease,box-shadow .15s ease}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.link-btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(2,6,23,0.08)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.link-left{display:flex;align-items:center;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:white;font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.link-text{display:flex;flex-direction:column}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.link-title{font-weight:600}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.link-sub{font-size:12px;color:var(--muted);margin-top:3px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.socials{display:flex;gap:10px;margin-top:18px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.socials a{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.75);box-shadow:0 6px 18px rgba(2,6,23,0.04);text-decoration:none}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Color badges */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;background:rgba(9,30,66,0.04);}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Customization panel - small and collapsed for Cloudflare Pages public demo but left in as comments */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width:640px){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.card{padding:24px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.avatar{width:72px;height:72px;border-radius:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="card" id="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;header class="head"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="avatar" id="avatar"&gt;&lt;img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;s=placeholder" alt="avatar"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="name" id="name"&gt;Paul Carter&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bio" id="bio"&gt;Writer • Broadcaster • Curious about tech, design and the sea&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="links" id="links"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Repeatable link block: edit href, data-color, data-icon --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="link-btn" href="https://your-website.example" target="_blank" rel="noopener noreferrer" data-color="#7c3aed" data-icon="link"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="link-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="icon" aria-hidden="true"&gt;🔗&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="link-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="link-title"&gt;My Website&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="link-sub"&gt;portfolio, blog &amp; contact&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="link-btn" href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer" data-color="#06b6d4" data-icon="twitter"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="link-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="icon"&gt;🐦&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="link-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="link-title"&gt;Twitter&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="link-sub"&gt;Latest thoughts &amp; replies&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="link-btn" href="https://youtube.com/yourchannel" target="_blank" rel="noopener noreferrer" data-color="#f97316" data-icon="youtube"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="link-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="icon"&gt;▶️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="link-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="link-title"&gt;YouTube&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="link-sub"&gt;Videos &amp; interviews&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="link-btn" href="mailto:you@example.com" data-color="#ef4444" data-icon="email"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="link-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="icon"&gt;✉️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="link-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="link-title"&gt;Email Me&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="link-sub"&gt;For enquiries &amp; projects&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="socials"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#" title="Instagram"&gt;📸&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#" title="LinkedIn"&gt;💼&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#" title="Buy me a coffee"&gt;☕&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="footer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="badge"&gt;Customisable • Colourful • SVG-friendly&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- Quick customization helpers ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Change the theme accents per link using the data-color attribute.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(function(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const links = document.querySelectorAll('.link-btn');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>links.forEach(link =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const color = link.getAttribute('data-color');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const iconBox = link.querySelector('.icon');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(color){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// create a subtle gradient using the color</p>
+<p class="p1"><span class="Apple-converted-space">          </span>iconBox.style.background = `linear-gradient(135deg, ${color}, ${shadeColor(color,-20)})`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>iconBox.style.boxShadow = `0 6px 18px ${hexToRgba(color,0.12)}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// small helper functions</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function shadeColor(hex, percent) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// hex to rgb</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const f = hex.slice(1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const t = percent &lt; 0 ? 0 : 255;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const p = Math.abs(percent) / 100;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const R = parseInt(f.substring(0,2),16);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const G = parseInt(f.substring(2,4),16);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const B = parseInt(f.substring(4,6),16);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const r = Math.round((t - R) * p) + R;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const g = Math.round((t - G) * p) + G;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const b = Math.round((t - B) * p) + B;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `#${(0x1000000 + (r&lt;&lt;16) + (g&lt;&lt;8) + b).toString(16).slice(1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function hexToRgba(hex, alpha){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const r = parseInt(hex.slice(1,3),16);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const g = parseInt(hex.slice(3,5),16);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const b = parseInt(hex.slice(5,7),16);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `rgba(${r},${g},${b},${alpha})`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Optionally: easy export as JSON for quick editing locally</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Call window.exportLinks() in the console to get the current config</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.exportLinks = function(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const data = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>name: document.getElementById('name').textContent,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>bio: document.getElementById('bio').textContent,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>avatar: document.querySelector('#avatar img').src,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>links: Array.from(document.querySelectorAll('.link-btn')).map(a=&gt;({href:a.href,title:a.querySelector('.link-title').textContent,sub:a.querySelector('.link-sub').textContent,color:a.getAttribute('data-color')}))</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return JSON.stringify(data, null, 2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!--</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Instructions to deploy on Cloudflare Pages:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1. Create a new repository on GitHub and add this file as index.html at the root.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>2. In Cloudflare Pages, connect the repo and set the build configuration to "None" (for plain HTML) or leave defaults.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>3. Deploy — your page will be served as a static site.</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>Customization tips:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>- Edit the profile image (replace the Unsplash URL).</p>
+<p class="p1"><span class="Apple-converted-space">    </span>- Edit name, bio directly in the HTML or make small CMS by loading a JSON file and injecting values.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>- Duplicate the &lt;a class="link-btn"&gt; blocks to add more links. Use data-color attribute to change icon color.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>- Replace emoji icons with inline SVGs for crispness on all platforms.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
